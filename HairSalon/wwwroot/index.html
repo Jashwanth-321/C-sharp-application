@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lumière Hair Salon · Book an appointment</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">✂</span>
+      <div>
+        <h1>Lumière Hair Salon</h1>
+        <p>Book your next look in under a minute</p>
+      </div>
+    </div>
+    <nav>
+      <button class="tab active" data-tab="book">Book</button>
+      <button class="tab" data-tab="mine">My bookings</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="view-book" class="view active">
+      <div class="steps">
+        <div class="card">
+          <h2><span class="step">1</span> Choose a service</h2>
+          <div id="services" class="service-grid"></div>
+        </div>
+
+        <div class="card">
+          <h2><span class="step">2</span> Choose a stylist</h2>
+          <div id="stylists" class="stylist-grid"></div>
+        </div>
+
+        <div class="card">
+          <h2><span class="step">3</span> Pick a date &amp; time</h2>
+          <label class="field">
+            <span>Date</span>
+            <input type="date" id="date" />
+          </label>
+          <div id="slots" class="slot-grid"></div>
+          <p id="slot-hint" class="hint">Select a service, stylist and date to see open times.</p>
+        </div>
+
+        <div class="card">
+          <h2><span class="step">4</span> Your details</h2>
+          <form id="booking-form" novalidate>
+            <label class="field">
+              <span>Full name</span>
+              <input type="text" id="name" placeholder="e.g. Ananya Rao" autocomplete="name" />
+            </label>
+            <label class="field">
+              <span>Phone</span>
+              <input type="tel" id="phone" placeholder="e.g. 98765 43210" autocomplete="tel" />
+            </label>
+
+            <div class="summary" id="summary">
+              <div><span>Service</span><strong id="sum-service">—</strong></div>
+              <div><span>Stylist</span><strong id="sum-stylist">—</strong></div>
+              <div><span>When</span><strong id="sum-when">—</strong></div>
+              <div><span>Price</span><strong id="sum-price">—</strong></div>
+            </div>
+
+            <button type="submit" class="btn primary" id="submit-btn" disabled>Confirm booking</button>
+            <p id="form-message" class="message" role="alert"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-mine" class="view">
+      <div class="card">
+        <div class="list-head">
+          <h2>Upcoming appointments</h2>
+          <button class="btn ghost" id="refresh-btn">Refresh</button>
+        </div>
+        <div id="bookings-list" class="bookings"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
